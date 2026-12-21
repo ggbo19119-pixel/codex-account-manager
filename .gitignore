@@ -1,0 +1,6 @@
+*
+!/.gitignore
+!/*.cs
+!/Build.ps1
+!/Main.xaml
+!/README.md

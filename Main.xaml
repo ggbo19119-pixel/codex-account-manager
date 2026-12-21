@@ -1,0 +1,27 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Codex 账号管理器" Width="865" Height="625" MinHeight="470" MinWidth="780" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#172941" Background="#F5F7FA" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window.Resources>
+ <Style TargetType="Button">
+ <Setter Property="Padding" Value="15,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#21344B"/><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D9E1EB"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+ <Border Name="Box" CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+ <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".77"/><Setter TargetName="Box" Property="BorderBrush" Value="#139885"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+ </Style>
+</Window.Resources>
+<DockPanel Background="#F5F7FA">
+ <Border DockPanel.Dock="Top" Padding="28,22" Background="#14283D">
+ <DockPanel><StackPanel Name="Actions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+ <Button Name="Refresh" Content="查询当前额度" ToolTip="联网查询当前账号。其他账号按上次记录在本地更新。" Foreground="White" Background="#213A51" BorderBrush="#426079" Margin="0,0,10,0"/>
+ <Button Name="Add" Content="＋  添加账号" FontWeight="SemiBold" Background="#79E2C2" BorderBrush="#79E2C2"/></StackPanel>
+ <StackPanel Orientation="Horizontal">
+ <Border Width="44" Height="44" Background="#79E2C2" CornerRadius="13"><Path Stroke="#14283D" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeThickness="2.6" Data="M 1,6 L 23,6 L 17,0 M 23,15 L 1,15 L 7,21" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+ <StackPanel Margin="14,0,0,0"><TextBlock Text="Codex 账号管理器" FontSize="22" Foreground="White" FontWeight="SemiBold"/><TextBlock Text="本机账号   /   Windows 加密保护" Foreground="#B9CDDC" FontSize="12" Margin="0,3,0,0"/></StackPanel>
+ </StackPanel></DockPanel></Border>
+ <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#DFE5EB" BorderThickness="0,1,0,0" Padding="28,13">
+ <DockPanel><Button DockPanel.Dock="Right" Name="QuitBtn" Content="退出" Padding="12,6" Margin="8,0,0,0"/><Button DockPanel.Dock="Right" Name="Cancel" Content="取消" Visibility="Collapsed"/><Button DockPanel.Dock="Right" Name="HideBtn" Content="收起到托盘" Padding="12,6"/>
+ <TextBlock Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" FontSize="13" Foreground="#435873"/></DockPanel></Border>
+ <DockPanel Margin="28,21,28,15">
+ <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14"><Button Name="Launch" DockPanel.Dock="Right" Content="打开客户端  ↗" Padding="12,6"/>
+ <TextBlock Name="Count" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"/></DockPanel>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Cards"/></ScrollViewer>
+ </DockPanel>
+</DockPanel></Window>
