@@ -1,12 +1,18 @@
 # Codex 账号管理器 1.3
 
+## [⬇ 立即下载 Windows 免安装版（EXE）](https://github.com/ggbo19119-pixel/codex-account-manager/releases/download/v1.3.0/CodexAccounts.exe)
+
+**也可以点击绿色 Code → Download ZIP**。下载后右键选择「全部解压」，打开解压后的文件夹，双击 **CodexAccounts.exe**。无需打开 src 或自行编译。
+
+[下载完整 ZIP](https://github.com/ggbo19119-pixel/codex-account-manager/archive/refs/heads/main.zip) · [查看版本发布页](https://github.com/ggbo19119-pixel/codex-account-manager/releases/tag/v1.3.0)
+
 Windows x64 本地工具 · 适配本机 Microsoft Store 安装的 OpenAI.Codex，开始菜单中显示为 ChatGPT。独立社区工具，无数字签名，非 OpenAI 官方产品。无需安装，无需管理员权限。
 
 在 Windows 上保存和切换多个 Codex 账号，支持系统托盘、账号分组和离线额度估算。仅适用于信任同一台电脑和同一 Windows 用户的账号。
 
-## 构建与运行
+## 从源码构建（仅开发者需要）
 
-在 Windows x64 上使用 PowerShell 7，在仓库目录执行以下命令。需要系统 .NET Framework 4.8 与 Microsoft Store 版 ChatGPT。
+在 Windows x64 上使用 PowerShell 7，在仓库的 src 目录执行以下命令。需要系统 .NET Framework 4.8 与 Microsoft Store 版 ChatGPT。
 
     .\Build.ps1
     .\CodexAccounts.exe
@@ -46,12 +52,13 @@ Windows x64 本地工具 · 适配本机 Microsoft Store 安装的 OpenAI.Codex�
 
 1.3 版已使用模拟数据验证旧版记录兼容、跨年、每个周期的到期边界、休眠后补算与托盘状态下的本地更新。
 
-仓库中包含 Build.ps1，在 Windows x64 使用 PowerShell 运行即可通过系统 .NET Framework 编译。Tests.cs 只用模拟数据，单独与 Core.cs、Client.cs、Usage.cs 和 Desktop.cs 编译，并引用 System.Security.dll 和 System.Web.Extensions.dll。程序参数 --preview 使用演示数据生成 preview.png。
+仓库的 src 目录中包含 Build.ps1，在 Windows x64 使用 PowerShell 运行即可通过系统 .NET Framework 编译。Tests.cs 只用模拟数据，单独与 Core.cs、Client.cs、Usage.cs 和 Desktop.cs 编译，并引用 System.Security.dll 和 System.Web.Extensions.dll。程序参数 --preview 使用演示数据生成 preview.png。
 
 [官方登录说明](https://learn.chatgpt.com/docs/auth) · [官方 App Server 接口](https://learn.chatgpt.com/docs/app-server)
 
 ## 窗口恢复
 
 再次双击程序或桌面快捷方式会唤回已有窗口。右下角「退出」可完全关闭管理器，关闭按钮仍会将窗口收进托盘。首次更新时，如旧版仍在运行，请从托盘右键退出旧版并重新打开快捷方式。
+
 
 

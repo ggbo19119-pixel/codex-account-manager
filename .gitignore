@@ -1,6 +1,9 @@
 *
 !/.gitignore
-!/*.cs
-!/Build.ps1
-!/Main.xaml
 !/README.md
+!/CodexAccounts.exe
+!/????.txt
+!/src/
+!/src/*.cs
+!/src/Build.ps1
+!/src/Main.xaml
