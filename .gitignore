@@ -2,8 +2,9 @@
 !/.gitignore
 !/README.md
 !/CodexAccounts.exe
-!/????.txt
+!/使用说明.txt
 !/src/
 !/src/*.cs
 !/src/Build.ps1
 !/src/Main.xaml
+
