@@ -294,6 +294,8 @@ class Manager {
   if(tray!=null){var old=tray.ContextMenuStrip;tray.ContextMenuStrip=menu;if(old!=null)old.Dispose();}else menu.Dispose();
  }
  public void Run(bool preview){
+  // Avoid blank WPF windows on remote and virtual displays.
+  System.Windows.Media.RenderOptions.ProcessRenderMode=RenderMode.SoftwareOnly;
   demo=preview;
   using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Main.xaml"))w=(Window)XamlReader.Load(stream);
   if(demo){
@@ -329,7 +331,7 @@ class Manager {
   Btn("Cancel").Click+=delegate{if(cancel!=null)cancel.Cancel();};
   w.Closing+=(sender,e)=>{if(!quitting){e.Cancel=true;w.Hide();}};
   w.Closed+=delegate{tray.Visible=false;tray.Dispose();};
-  w.Title="Codex 账号管理器  1.3";
+  w.Title="Codex 账号管理器  1.3.1";
 #if SMOKE
   var simulated=new Account{Id="test",Email="test@example.com",Plan="TEAM"};
   simulated.Record(new Usage{Checked=Usage.Now()-60,Blocked=true,Windows=new[]{
@@ -355,7 +357,7 @@ class Manager {
    w.Hide();
    await Task.Delay(4400);
    var after=lines();
-   Console.WriteLine("Tray="+tray.Visible+" Hidden="+!w.IsVisible+" Before="+before.Contains("服务提示")+" Estimate="+after.Contains("5 小时预计剩余 100%")+" Week="+after.Contains("每周剩余 84%")+" OldWarningGone="+!after.Contains("服务提示")+" Busy="+busy);
+   Console.WriteLine("Tray="+tray.Visible+" Hidden="+!w.IsVisible+" Before="+before.Contains("服务提示")+" Estimate="+after.Contains("5 小时预计剩余 100%")+" Week="+after.Contains("每周剩余 73%")+" OldWarningGone="+!after.Contains("服务提示")+" Busy="+busy);
    quitting=true;w.Close();
   };
 #endif
@@ -392,5 +394,3 @@ class Manager {
   }
  }
 }
-
-

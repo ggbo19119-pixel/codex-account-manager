@@ -1,4 +1,4 @@
-﻿Codex 账号管理器 1.3  |  Windows x64 免安装版
+﻿Codex 账号管理器 1.3.1  |  Windows x64 免安装版
 
 1. 右键点击下载的 ZIP，选择「全部解压」。
 2. 打开解压后的文件夹，双击 CodexAccounts.exe（类型为「应用程序」）。
@@ -12,4 +12,6 @@ src 是源代码目录，日常使用无需打开。
 程序为非官方社区工具，未数字签名。请核对来源后运行。
 
 项目主页  https://github.com/ggbo19119-pixel/codex-account-manager
-程序 SHA-256  4765C6049516BB90022CAC9F63C0A0EBA574B31D8DB86CDD6A2B5C98DEC45CF9
+程序 SHA-256  0E1CD4E7828D6D9C06632A9F02D21343C9F0AE3CB95683E65D13C75AEBD36F52
+
+1.3.1 默认使用软件渲染，改善远程桌面和虚拟显示器下的白屏问题。升级前请右键托盘图标，选择「退出管理器」，再打开新版。只关闭窗口仍会保留旧进程。
