@@ -10,7 +10,7 @@
 <DockPanel Background="#F5F7FA">
  <Border DockPanel.Dock="Top" Padding="28,22" Background="#14283D">
  <DockPanel><StackPanel Name="Actions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
- <Button Name="Refresh" Content="查询当前额度" ToolTip="联网查询当前账号。其他账号按上次记录在本地更新。" Foreground="White" Background="#213A51" BorderBrush="#426079" Margin="0,0,10,0"/>
+ <Button Name="Refresh" Content="查询 Codex 额度" ToolTip="联网查询当前 Codex 账号。" Foreground="White" Background="#213A51" BorderBrush="#426079" Margin="0,0,10,0"/>
  <Button Name="Add" Content="＋  添加账号" FontWeight="SemiBold" Background="#79E2C2" BorderBrush="#79E2C2"/></StackPanel>
  <StackPanel Orientation="Horizontal">
  <Border Width="44" Height="44" Background="#79E2C2" CornerRadius="13"><Path Stroke="#14283D" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeThickness="2.6" Data="M 1,6 L 23,6 L 17,0 M 23,15 L 1,15 L 7,21" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
@@ -25,3 +25,6 @@
  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Cards"/></ScrollViewer>
  </DockPanel>
 </DockPanel></Window>
+
+
+

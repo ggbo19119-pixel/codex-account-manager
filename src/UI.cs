@@ -17,7 +17,7 @@ using System.Windows.Interop;
 using System.Diagnostics;
 using System.Text;
 
-class Manager {
+partial class Manager {
  Window w;
  Store db;
  Account live;
@@ -257,8 +257,9 @@ class Manager {
   var cards=Get<StackPanel>("Cards");cards.Children.Clear();
   var list=db.Items.Where(a=>a.Id!=current).OrderBy(a=>a.Group).ThenBy(a=>a.Name).ToList();
   if(live!=null)list.Insert(0,live);
-  Get<TextBlock>("Count").Text="我的账号   ·   "+list.Count;
-  if(live==null)cards.Children.Add(Text("当前未登录。添加一个账号，完成浏览器授权后再点击切换。",14,"#536578",12));
+  int accountCount=list.Count+(deepVault==null?0:deepVault.accounts.Count);
+  Get<TextBlock>("Count").Text="我的账号   ·   "+accountCount;
+  if(live==null)cards.Children.Add(Text("Codex 当前未登录。",14,"#536578",12));
   var menu=new Forms.ContextMenuStrip();
   menu.Items.Add("打开账号管理器",null,delegate{Show();});menu.Items.Add(new Forms.ToolStripSeparator());
   foreach(var a in list){
@@ -274,18 +275,19 @@ class Manager {
    DockPanel.SetDock(limits,Dock.Right);row.Children.Add(limits);
    BindUsage(limits,a,active);
    var identity=new StackPanel{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,12,0)};row.Children.Add(identity);
-   string info=(active?"●  当前登录":"已保存")+(a.Plan!=""?"    /    "+a.Plan:"")+(string.IsNullOrEmpty(a.Group)?"":"    /    "+a.Group);
+   string info=(active?"●  当前登录":"已保存")+"    /    Codex"+(a.Plan!=""?"    /    "+a.Plan:"")+(string.IsNullOrEmpty(a.Group)?"":"    /    "+a.Group);
    identity.Children.Add(Text(info,12,active?"#05765F":"#596E87"));
    var name=Text(a.Name,16,"#14283D",6);name.FontWeight=FontWeights.SemiBold;name.ToolTip=a.Email;identity.Children.Add(name);
    identity.Children.Add(Text(!string.IsNullOrEmpty(a.Label)?a.Email:saved?"已加密保存":"尚未保存到账号库",12,"#607487",4));
    var item=menu.Items.Add((active?"✓  ":"切换到  ")+a.Name.Replace("&","&&"),null,delegate{Show();Guard(()=>Switch(a));});item.Enabled=!active;
   }
-  if(list.Count<2){
+  RenderDeepCards(cards);
+  if(accountCount<2){
    var tip=new StackPanel{Margin=new Thickness(4,16,4,8)};
    var title=Text("首次使用",15,"#263F57");title.FontWeight=FontWeights.SemiBold;tip.Children.Add(title);
-   tip.Children.Add(Text("1    保存当前登录，或点击「添加账号」在浏览器中授权。",13,"#4B6077",12));
-   tip.Children.Add(Text("2    再添加另一个账号。若浏览器自动选中原账号，请先在浏览器中切换账号。",13,"#4B6077",8));
-   tip.Children.Add(Text("3    结束正在进行的任务，再点击「切换」。本地项目、历史与设置共用。",13,"#4B6077",8));
+   tip.Children.Add(Text("点击「添加账号」可添加 Codex 或 DeepSeek。",13,"#4B6077",12));
+   tip.Children.Add(Text("Codex 账号通过浏览器授权，DeepSeek 账号通过 API Key 添加。",13,"#4B6077",8));
+   tip.Children.Add(Text("切换 Codex 前请结束任务。本地项目、历史与设置共用。",13,"#4B6077",8));
    cards.Children.Add(tip);
   }
   menu.Items.Add(new Forms.ToolStripSeparator());
@@ -317,21 +319,23 @@ class Manager {
   db=new Store(AppDomain.CurrentDomain.BaseDirectory,AppDomain.CurrentDomain.BaseDirectory);
 #else
   db=Store.Local();Client.Folder();
+  try{deepVault=new DeepVault(db.Root);}catch{deepLoadFailed=true;}
 #endif
   if(!Path.IsPathRooted(db.Home)||!Directory.Exists(db.Home))throw new Problem("请先启动一次桌面客户端。");
   var config=Path.Combine(db.Home,"config.toml");
   if(File.Exists(config)&&Regex.IsMatch(File.ReadAllText(config),@"(?m)^\s*cli_auth_credentials_store\s*=\s*['""](?!file['""])"))throw new Problem("此工具仅支持 Codex 文件登录模式。未更改你的配置。");
   tray=new Forms.NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location),Text="Codex 账号管理器",Visible=true};
   tray.DoubleClick+=delegate{Show();};
+
   Btn("Launch").Click+=delegate{OpenClient();};
   Btn("Refresh").Click+=delegate{Refresh();};
-  Btn("Add").Click+=delegate{Add();};
+  Btn("Add").Click+=delegate{Guard(ChooseAccountType);};
   Btn("HideBtn").Click+=delegate{w.Hide();};
   Btn("QuitBtn").Click+=delegate{if(busy){Status("操作进行中，完成或取消后即可退出。");return;}quitting=true;w.Close();};
   Btn("Cancel").Click+=delegate{if(cancel!=null)cancel.Cancel();};
   w.Closing+=(sender,e)=>{if(!quitting){e.Cancel=true;w.Hide();}};
   w.Closed+=delegate{tray.Visible=false;tray.Dispose();};
-  w.Title="Codex 账号管理器  1.3.1";
+  w.Title="Codex 账号管理器  1.4.1";
 #if SMOKE
   var simulated=new Account{Id="test",Email="test@example.com",Plan="TEAM"};
   simulated.Record(new Usage{Checked=Usage.Now()-60,Blocked=true,Windows=new[]{
@@ -394,3 +398,5 @@ class Manager {
   }
  }
 }
+
+

@@ -1,16 +1,20 @@
-# Codex 账号管理器 1.3.1
+# Codex 账号管理器 1.4.1
 
-## [⬇ 立即下载 Windows 免安装版（EXE）](https://github.com/ggbo19119-pixel/codex-account-manager/releases/download/v1.3.1/CodexAccounts.exe)
+## [⬇ 立即下载 Windows 免安装版（EXE）](https://github.com/ggbo19119-pixel/codex-account-manager/releases/download/v1.4.1/CodexAccounts.exe)
 
 **也可以点击绿色 Code → Download ZIP**。下载后右键选择「全部解压」，打开解压后的文件夹，双击 **CodexAccounts.exe**。无需打开 src 或自行编译。
 
-[下载完整 ZIP](https://github.com/ggbo19119-pixel/codex-account-manager/archive/refs/heads/main.zip) · [查看版本发布页](https://github.com/ggbo19119-pixel/codex-account-manager/releases/tag/v1.3.1)
+[下载完整 ZIP](https://github.com/ggbo19119-pixel/codex-account-manager/archive/refs/heads/main.zip) · [查看版本发布页](https://github.com/ggbo19119-pixel/codex-account-manager/releases/tag/v1.4.1)
 
 
 1.3.1 默认使用软件渲染，改善远程桌面和虚拟显示器下的白屏问题。升级前请右键托盘图标，选择「退出管理器」，再打开新版。只关闭窗口仍会保留旧进程。
 Windows x64 本地工具 · 适配本机 Microsoft Store 安装的 OpenAI.Codex，开始菜单中显示为 ChatGPT。独立社区工具，无数字签名，非 OpenAI 官方产品。无需安装，无需管理员权限。
 
 在 Windows 上保存和切换多个 Codex 账号，支持系统托盘、账号分组和离线额度估算。仅适用于信任同一台电脑和同一 Windows 用户的账号。
+
+## DeepSeek API 余额
+
+点击「添加账号」可选择 Codex 或 DeepSeek API。两种账号在同一列表中管理。DeepSeek 卡片可手动查询总余额、充值余额、赠送余额和可用状态，密钥在本机加密保存。同一 DeepSeek 账户下的多个密钥共享余额。
 
 ## 从源码构建（仅开发者需要）
 
@@ -61,3 +65,4 @@ Windows x64 本地工具 · 适配本机 Microsoft Store 安装的 OpenAI.Codex�
 ## 窗口恢复
 
 再次双击程序或桌面快捷方式会唤回已有窗口。右下角「退出」可完全关闭管理器，关闭按钮仍会将窗口收进托盘。首次更新时，如旧版仍在运行，请从托盘右键退出旧版并重新打开快捷方式。
+

@@ -1,8 +1,8 @@
-﻿Codex 账号管理器 1.3.1  |  Windows x64 免安装版
+﻿Codex 账号管理器 1.4.1  |  Windows x64 免安装版
 
 1. 右键点击下载的 ZIP，选择「全部解压」。
 2. 打开解压后的文件夹，双击 CodexAccounts.exe（类型为「应用程序」）。
-3. 点击「保存当前」，再点击「添加账号」并在浏览器完成授权。
+3. 点击「保存当前」，再点击「添加账号」并选择账号类型。
 4. 切换前请保存工作并结束任务。切换会退出并重开 ChatGPT。
 
 需要 Microsoft Store 版 ChatGPT 和 .NET Framework 4.8。
@@ -12,6 +12,8 @@ src 是源代码目录，日常使用无需打开。
 程序为非官方社区工具，未数字签名。请核对来源后运行。
 
 项目主页  https://github.com/ggbo19119-pixel/codex-account-manager
-程序 SHA-256  0E1CD4E7828D6D9C06632A9F02D21343C9F0AE3CB95683E65D13C75AEBD36F52
+程序 SHA-256  163F9D2F8FD6A769BAC0F8B4F517BF3AD9930F41B9D6CE5EB0BECC6A2E624DF1
 
 1.3.1 默认使用软件渲染，改善远程桌面和虚拟显示器下的白屏问题。升级前请右键托盘图标，选择「退出管理器」，再打开新版。只关闭窗口仍会保留旧进程。
+
+点击「添加账号」可选择 Codex 或 DeepSeek API。两种账号在同一列表中管理。DeepSeek 卡片可手动查询总余额、充值余额、赠送余额和可用状态，密钥在本机加密保存。同一 DeepSeek 账户下的多个密钥共享余额。
